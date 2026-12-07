@@ -1,0 +1,15 @@
+services:
+  compilacao:
+    image: maven:3.9.16-eclipse-temurin-21
+    working_dir: /app
+    volumes:
+      - ./pom.xml:/app/pom.xml:ro
+      - ./src/main:/app/src/main:ro
+      - ./target/classes:/app/target/classes
+    command:
+      - sh
+      - -ec
+      - |
+        echo 'Etapa: compilacao. ID do container:'
+        hostname
+        exec mvn -B compile

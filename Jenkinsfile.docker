@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+
+    options {
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                deleteDir()
+                checkout scm
+                bat 'git rev-parse HEAD'
+            }
+        }
+
+        stage('Compilacao em Docker') {
+            steps {
+                bat 'docker compose -f compose.build.yml run --rm --no-deps -T compilacao'
+            }
+        }
+
+        stage('Testes em Docker') {
+            steps {
+                bat 'docker compose -f compose.test.yml run --rm --no-deps -T testes'
+                junit 'target/surefire-reports/TEST-*.xml'
+            }
+        }
+    }
+}

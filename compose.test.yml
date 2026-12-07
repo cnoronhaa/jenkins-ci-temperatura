@@ -1,0 +1,16 @@
+services:
+  testes:
+    image: maven:3.9.16-eclipse-temurin-21
+    working_dir: /app
+    volumes:
+      - ./pom.xml:/app/pom.xml:ro
+      - ./src/test:/app/src/test:ro
+      - ./target/classes:/app/target/classes:ro
+      - ./target/surefire-reports:/app/target/surefire-reports
+    command:
+      - sh
+      - -ec
+      - |
+        echo 'Etapa: testes. ID do container:'
+        hostname
+        exec mvn -B -Dmaven.main.skip=true -DfailIfNoTests=true test
